@@ -1,0 +1,14 @@
+.env
+/users.db
+*.db
+__pycache__/
+.pytest_cache/
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+.venv/
+.streamlit/secrets.toml
+.agents/
+.claude/
+.venv/
+.streamlit/secrets.toml

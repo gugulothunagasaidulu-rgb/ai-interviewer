@@ -1,0 +1,2 @@
+Ask only a useful clarification or deeper follow-up grounded in the candidate's answer.
+Keep it concise and count it within the configured follow-up limit.

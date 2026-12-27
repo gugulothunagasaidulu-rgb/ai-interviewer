@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" aria-label="Return to welcome">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>{{ app_name }}</span>
+      </button>
+      <button class="history-button" id="historyButton"><span aria-hidden="true">◷</span> History</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="welcomeScreen">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> AI-POWERED PRACTICE</div>
+            <h1>Walk into every interview<br><em>ready.</em></h1>
+            <p>Practice role-specific questions tailored to your resume. Get clear, actionable feedback—before the real conversation.</p>
+            <button class="primary-button" id="startButton">Start Interview <span>→</span></button>
+            <p class="practice-note"><span>✦</span> Practice feedback only. Not a hiring decision.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="interview-card">
+              <div class="card-top">
+                <div class="avatar-mini">AI</div>
+                <div><strong>AI Interviewer</strong><small>Practice session</small></div>
+                <span class="live-pill"><i></i> Live</span>
+              </div>
+              <div class="chat-line"><div class="bot-bubble">Tell me about a project you're proud of.</div></div>
+              <div class="answer-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="progress-track"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="setupScreen">
+        <div class="step-layout">
+          <aside class="stepper">
+            <div class="step active" data-step="details"><span>1</span><div><b>Your details</b><small>Name and target role</small></div></div>
+            <div class="step" data-step="resume"><span>2</span><div><b>Upload resume</b><small>PDF document</small></div></div>
+            <div class="step" data-step="review"><span>3</span><div><b>Review profile</b><small>Confirm AI extraction</small></div></div>
+            <div class="step" data-step="mode"><span>4</span><div><b>Choose mode</b><small>Text or video</small></div></div>
+          </aside>
+          <div class="setup-content">
+            <div class="setup-panel active" id="detailsPanel">
+              <div class="section-heading"><span class="step-label">STEP 1 OF 4</span><h2>Let's get to know you</h2><p>We'll use this information to personalize your interview.</p></div>
+              <form id="detailsForm" novalidate>
+                <label>Display name <span>*</span><input id="candidateName" maxlength="100" placeholder="e.g. Alex Morgan"></label>
+                <p class="field-error" id="nameError"></p>
+                <label>Target role <span>*</span><input id="targetRole" maxlength="150" placeholder="e.g. Python Developer"></label>
+                <p class="field-error" id="roleError"></p>
+                <button class="primary-button full" type="submit">Continue <span>→</span></button>
+              </form>
+            </div>
+
+            <div class="setup-panel" id="resumePanel">
+              <div class="section-heading"><span class="step-label">STEP 2 OF 4</span><h2>Upload your resume</h2><p>We'll extract your skills and experience to build relevant questions.</p></div>
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="resumeFile" accept=".pdf,application/pdf" hidden>
+                <div class="upload-icon">↑</div>
+                <b>Drop your PDF here</b>
+                <span>or <u>browse files</u></span>
+                <small>PDF only · 5 MB maximum</small>
+              </label>
+              <div class="file-row hidden" id="fileRow"><div class="pdf-icon">PDF</div><div><b id="fileName"></b><small id="fileSize"></small></div><button id="removeFile" aria-label="Remove file">×</button></div>
+              <div class="consent-row"><input type="checkbox" id="consentCheck"><label for="consentCheck">I consent to resume text being processed by the configured AI provider.</label></div>
+              <p class="field-error" id="resumeError"></p>
+              <div class="button-row"><button class="secondary-button" data-back="details">Back</button><button class="primary-button" id="uploadButton">Analyze Resume <span>→</span></button></div>
+            </div>
+
+            <div class="setup-panel" id="reviewPanel">
+              <div class="section-heading"><span class="step-label">STEP 3 OF 4</span><h2>Review your profile</h2><p>Confirm or correct anything that doesn't look right.</p></div>
+              <div class="profile-card">
+                <label>Summary<textarea id="profileSummary" rows="3"></textarea></label>
+                <div class="profile-block"><b>Skills</b><div class="tag-input" id="skillsTags"></div><input id="profileSkills" placeholder="Add or edit skills, separated by commas"></div>
+                <div class="profile-grid">
+                  <div><b>Projects</b><div id="projectList" class="profile-list"></div></div>
+                  <div><b>Unclear or missing</b><div id="unclearList" class="profile-list"></div></div>
+                </div>
+              </div>
+              <div class="button-row"><button class="secondary-button" data-back="resume">Back</button><button class="primary-button" id="reviewContinue">Confirm & Continue <span>→</span></button></div>
+            </div>
+
+            <div class="setup-panel" id="modePanel">
+              <div class="section-heading"><span class="step-label">STEP 4 OF 4</span><h2>Choose your interview mode</h2><p>Both modes use the same questions and evaluation.</p></div>
+              <div class="mode-grid">
+                <button class="mode-card selected" data-mode="text"><span class="mode-icon">⌨</span><b>Text Interview</b><p>Type answers in a guided chat</p><small>Works on all devices</small><i>✓</i></button>
+                <button class="mode-card" data-mode="video"><span class="mode-icon">◉</span><b>Video Interview</b><p>Practice with an AI avatar</p><small>Camera and microphone may be required</small><i>✓</i></button>
+              </div>
+              <p class="mode-note" id="modeNote">Text mode is available even if video services are unavailable.</p>
+              <div class="button-row"><button class="secondary-button" data-back="review">Back</button><button class="primary-button" id="beginButton">Begin Interview <span>→</span></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="interviewScreen">
+        <div class="interview-layout">
+          <div class="interview-main">
+            <div class="room-header"><div><span class="live-dot"></span><b id="roomTitle">Practice Interview</b></div><span id="progressText">Question 1 of 9</span></div>
+            <div class="video-area hidden" id="videoArea">
+              <div class="avatar-stage"><div class="avatar-face"><span></span></div><div class="avatar-name">AI Interviewer</div></div>
+              <div class="caption" id="captionText">Avatar connection ready</div>
+            </div>
+            <div class="chat-area" id="chatArea"></div>
+            <div class="answer-area">
+              <textarea id="answerText" rows="3" placeholder="Type your answer..."></textarea>
+              <div class="answer-actions"><button class="text-button" id="switchText" hidden>Switch to text</button><span id="answerError"></span><button class="submit-button" id="submitAnswer">Submit answer <span>↑</span></button></div>
+            </div>
+          </div>
+          <aside class="room-sidebar">
+            <div class="progress-card"><span>Interview progress</span><div class="circular-progress" id="circularProgress"><b id="progressPercent">0%</b></div></div>
+            <div class="tips-card"><b>Interview tip</b><p>Use a clear structure: state the idea, explain your reasoning, then give an example.</p></div>
+            <button class="end-button" id="endButton">End interview</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="processingScreen">
+        <div class="processing"><div class="processing-orb"><span></span></div><h2>Building your report</h2><p>We’re scoring your answers and preparing actionable feedback.</p></div>
+      </section>
+
+      <section class="screen" id="reportScreen">
+        <div class="report-shell">
+          <div class="report-header"><div><span class="step-label" id="reportStatus">COMPLETED INTERVIEW</span><h2>Your performance report</h2></div><button class="secondary-button" id="restartButton">Practice again</button></div>
+          <div class="score-grid">
+            <div class="overall-score"><span>Overall practice score</span><div><b id="overallScore">0</b><small>/100</small></div><em id="scoreBand">Needs practice</em></div>
+            <div class="category-scores" id="categoryScores"></div>
+          </div>
+          <div class="report-summary"><b>Summary</b><p id="reportSummary"></p></div>
+          <div class="report-columns"><div><b>Suggested next steps</b><div id="recommendations"></div></div><div><b>Question feedback</b><div id="evaluations"></div></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="historyModal"><div class="modal-card"><button class="modal-close" id="closeHistory">×</button><h2>Interview history</h2><div id="historyList"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

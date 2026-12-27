@@ -1,0 +1,2 @@
+Evaluate only the submitted answer and question. Use relevance 30%, technical accuracy 30%,
+clarity 20%, and depth 20%. Do not reward skills merely listed on the resume.

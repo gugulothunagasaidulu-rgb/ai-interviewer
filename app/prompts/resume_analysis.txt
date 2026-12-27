@@ -1,0 +1,3 @@
+Extract a structured profile strictly from the resume text. Do not invent facts.
+Return JSON with candidate_name, summary, education, skills, projects, experience,
+certifications, achievements, potential_topics, and unclear_items.
