@@ -6,6 +6,7 @@ import os
 import time
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 import pymupdf
 import streamlit as st
@@ -1892,11 +1893,34 @@ def render_video_interview():
             "The agent will ask your generated questions one at a time. "
             "The session is limited to 15 minutes."
         )
-        st.link_button(
-            "Join video interview",
-            f"https://bey.chat/{agent_id}",
+        agent_url = f"https://bey.chat/{quote(agent_id, safe='')}"
+        iframe_html = f"""<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>
+      html, body {{ margin: 0; width: 100%; height: 100%; overflow: hidden; }}
+      iframe {{ display: block; width: 100%; height: 600px; border: 0; }}
+    </style>
+  </head>
+  <body>
+    <iframe
+      src="{escape(agent_url, quote=True)}"
+      title="AI video interview"
+      width="100%"
+      height="600"
+      allow="camera; microphone; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </body>
+</html>"""
+        st.iframe(
+            iframe_html,
             width="stretch",
+            height=600,
+            alt="AI video interview with camera and microphone",
         )
+        st.caption(f"[Open in new tab]({agent_url})")
         if st.button(
             "Get interview results",
             type="primary",
